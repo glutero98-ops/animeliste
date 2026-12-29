@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Meine Animeliste</title>
+  <meta name="theme-color" content="#14151a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Animeliste">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="referrer" content="no-referrer">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav id="leiste" aria-label="Bereiche">
+    <button data-seite="liste" class="aktiv">
+      <svg viewBox="0 0 24 24"><path d="M4 6h2M4 12h2M4 18h2M9 6h11M9 12h11M9 18h11"/></svg><span>Liste</span></button>
+    <button data-seite="kalender">
+      <svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg><span>Neue Folgen</span></button>
+    <button data-seite="entdecken">
+      <svg viewBox="0 0 24 24"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5"/></svg><span>Entdecken</span></button>
+    <button data-seite="mehr">
+      <svg viewBox="0 0 24 24"><path d="M5 20v-8M12 20V4M19 20v-5"/></svg><span>Mehr</span></button>
+  </nav>
+
+  <main>
+    <!-- Meine Liste -->
+    <section id="seite-liste">
+      <header class="kopf"><h1>Meine Animeliste</h1><button id="sync-punkt" class="still" hidden></button></header>
+      <div id="status-chips" class="chips" role="group" aria-label="Status"></div>
+      <div class="werkzeug">
+        <input id="filter" type="search" placeholder="Liste durchsuchen" aria-label="In meiner Liste suchen" autocomplete="off">
+        <select id="sortierung" aria-label="Sortieren">
+          <option value="geaendert">Zuletzt geändert</option>
+          <option value="naechste">Nächste Folge</option>
+          <option value="titel">Titel A–Z</option>
+          <option value="bewertung">Beste Bewertung</option>
+        </select>
+      </div>
+      <div id="meine-liste" class="liste"></div>
+      <div id="leer" class="leer" hidden></div>
+    </section>
+
+    <!-- Neue Folgen -->
+    <section id="seite-kalender" hidden>
+      <header class="kopf"><h1>Neue Folgen</h1></header>
+      <p class="hinweis">Für Anime aus „Schaue ich“ und „Geplant“. Die Zeiten gelten für die Ausstrahlung in Japan, umgerechnet in deine Uhrzeit. Bei Streaming-Anbietern kann es später sein.</p>
+      <div id="kalender"></div>
+    </section>
+
+    <!-- Entdecken -->
+    <section id="seite-entdecken" hidden>
+      <header class="kopf"><h1>Entdecken</h1></header>
+      <form id="such-form" class="werkzeug">
+        <input id="suche" type="search" placeholder="Titel eingeben" aria-label="Anime suchen" autocomplete="off" enterkeyhint="search">
+        <button type="submit" class="haupt">Suchen</button>
+      </form>
+      <div id="entdecken-chips" class="chips" role="group" aria-label="Auswahl"></div>
+      <p id="such-status" class="hinweis" role="status"></p>
+      <div id="ergebnisse" class="raster"></div>
+      <button id="mehr-laden" class="breit" hidden>Mehr anzeigen</button>
+    </section>
+
+    <!-- Mehr -->
+    <section id="seite-mehr" hidden>
+      <header class="kopf"><h1>Mehr</h1></header>
+      <h2>Deine Statistik</h2>
+      <div id="statistik"></div>
+      <h2>iPhone und PC gleich halten</h2>
+      <div id="sync-bereich" class="karte"></div>
+      <h2>Sicherung</h2>
+      <div class="karte">
+        <p id="sicherung-text"></p>
+        <div class="knoepfe">
+          <button id="sichern">Liste sichern</button>
+          <label class="knopf">Sicherung laden<input type="file" id="laden-datei" accept=".json,application/json" hidden></label>
+        </div>
+      </div>
+      <p class="hinweis">Die Anime-Daten kommen von <a href="https://anilist.co" target="_blank" rel="noopener">AniList</a>.</p>
+    </section>
+  </main>
+
+  <dialog id="blatt" aria-label="Details"><button id="blatt-zu" aria-label="Schließen">✕</button><div id="blatt-inhalt"></div></dialog>
+  <div id="meldung" role="status" hidden><span></span><button hidden>Rückgängig</button></div>
+
+  <script src="einstellungen.js"></script>
+  <script src="anilist.js"></script>
+  <script src="abgleich.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

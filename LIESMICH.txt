@@ -1,0 +1,20 @@
+MEINE ANIMELISTE
+================
+
+AUF DEM IPHONE
+1. https://glutero98-ops.github.io/animeliste/ in Safari öffnen.
+2. Auf "Teilen" tippen, dann "Zum Home-Bildschirm", dann "Hinzufügen".
+3. Ab jetzt immer über das neue Symbol öffnen.
+
+AM PC
+Doppelklick auf "index.html", wie bisher. Deine alte Liste bleibt da.
+Bitte immer dieselbe Datei im selben Browser benutzen, denn dort liegt die Liste.
+
+IPHONE UND PC GLEICH HALTEN
+Auf beiden Geräten unter "Mehr" mit demselben AniList-Konto verbinden.
+Zuerst am PC, weil dort deine Liste liegt. Nach etwa einem Jahr musst du dich neu verbinden.
+Status, Folgen und Bewertungen liegen dann auch bei AniList.
+Notizen bleiben auf dem Gerät, außer du schaltest sie unter "Mehr" dazu.
+
+SICHERUNG
+Unter "Mehr" ab und zu auf "Liste sichern" gehen.

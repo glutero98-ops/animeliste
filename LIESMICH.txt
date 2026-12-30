@@ -13,8 +13,15 @@ Bitte immer dieselbe Datei im selben Browser benutzen, denn dort liegt die Liste
 IPHONE UND PC GLEICH HALTEN
 Auf beiden Geräten unter "Mehr" mit demselben AniList-Konto verbinden.
 Zuerst am PC, weil dort deine Liste liegt. Nach etwa einem Jahr musst du dich neu verbinden.
-Status, Folgen und Bewertungen liegen dann auch bei AniList.
-Notizen bleiben auf dem Gerät, außer du schaltest sie unter "Mehr" dazu.
+Status, Folgen, Kapitel, gelesene Bände und Bewertungen liegen dann auch bei AniList.
+Notizen und gekaufte Bände bleiben auf dem Gerät, außer du schaltest sie unter "Mehr" dazu.
+
+MANGA
+In Liste, Kalender und Entdecken oben zwischen "Anime" und "Manga" umschalten.
+Die deutschen Termine kommen täglich aus dem Katalog der Deutschen Nationalbibliothek.
+Dort steht nur der Monat. Einen genauen Tag kannst du beim Manga selbst eintragen.
+Gelesene Bände werden über AniList abgeglichen. Gekaufte Bände nur, wenn du unter "Mehr"
+"Auch Notizen und gekaufte Bände abgleichen" einschaltest. Eigene Termine bleiben auf dem Gerät.
 
 SICHERUNG
 Unter "Mehr" ab und zu auf "Liste sichern" gehen.

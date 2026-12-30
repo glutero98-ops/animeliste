@@ -1,6 +1,6 @@
 // Sorgt dafür, dass die App auch ohne Internet startet.
-const APP = "app-v1", BILDER = "bilder-v1";
-const DATEIEN = ["./", "index.html", "style.css", "einstellungen.js", "anilist.js", "abgleich.js", "app.js", "manifest.webmanifest", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png"];
+const APP = "app-v2", BILDER = "bilder-v1";
+const DATEIEN = ["./", "index.html", "style.css", "einstellungen.js", "anilist.js", "abgleich.js", "termine.js", "anschluss.js", "app.js", "manifest.webmanifest", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png"];
 
 self.addEventListener("install", e => e.waitUntil(caches.open(APP).then(c => c.addAll(DATEIEN.map(d => new Request(d, { cache: "reload" })))).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys()

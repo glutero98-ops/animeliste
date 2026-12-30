@@ -98,3 +98,19 @@ dialog::backdrop { background: rgba(0, 0, 0, .65); }
   .raster { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
   dialog { margin: auto; border-radius: 18px; max-height: 90dvh; }
 }
+
+/* Manga */
+.umschalter { display: flex; gap: 4px; background: var(--flaeche); border-radius: 12px; padding: 4px; margin-bottom: 12px; }
+.umschalter button { flex: 1; min-height: 40px; padding: 6px 10px; border: 0; background: none; color: var(--leise); }
+.umschalter button.aktiv { background: var(--flaeche2); color: var(--text); font-weight: 600; box-shadow: inset 0 0 0 1px var(--rand); }
+.baende { padding: 10px 0; } .baende .klein-um { background: var(--bg); margin-bottom: 0; } .baende .knoepfe:not(:empty) { margin-top: 10px; }
+.baender { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px; }
+.band { position: relative; min-height: 44px; padding: 0; font-variant-numeric: tabular-nums; }
+.band.gelesen { background: var(--ok); border-color: var(--ok); color: #04200f; font-weight: 600; }
+.band.gekauft { box-shadow: inset 0 0 0 3px var(--stern); }
+.band.kommt { border-style: dashed; color: var(--leise); }
+.legende .band { display: inline-block; width: 18px; height: 18px; min-height: 0; border: 1px solid var(--rand); border-radius: 5px; vertical-align: -4px; margin-left: 8px; } .legende .band:first-child { margin-left: 0; } .legende .band.gekauft { box-shadow: inset 0 0 0 2px var(--stern); }
+.termin { display: flex; gap: 14px; margin-bottom: 8px; } .termin strong { flex: none; min-width: 66px; } .termin p { margin: 2px 0 0; }
+.formular { display: grid; gap: 10px; margin-top: 12px; } .formular label { display: grid; gap: 4px; color: var(--leise); font-size: .9rem; } .formular input { width: 100%; min-width: 0; }
+.reihenliste { display: grid; gap: 6px; } .reihenliste button { text-align: left; }
+.karte .knoepfe { margin-top: 10px; } .karte .hinweis { margin-bottom: 0; }

@@ -20,7 +20,7 @@
     <button data-seite="liste" class="aktiv">
       <svg viewBox="0 0 24 24"><path d="M4 6h2M4 12h2M4 18h2M9 6h11M9 12h11M9 18h11"/></svg><span>Liste</span></button>
     <button data-seite="kalender">
-      <svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg><span>Neue Folgen</span></button>
+      <svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg><span>Kalender</span></button>
     <button data-seite="entdecken">
       <svg viewBox="0 0 24 24"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5"/></svg><span>Entdecken</span></button>
     <button data-seite="mehr">
@@ -30,7 +30,8 @@
   <main>
     <!-- Meine Liste -->
     <section id="seite-liste">
-      <header class="kopf"><h1>Meine Animeliste</h1><button id="sync-punkt" class="still" hidden></button></header>
+      <header class="kopf"><h1>Meine Liste</h1><button id="sync-punkt" class="still" hidden></button></header>
+      <div class="umschalter" role="group" aria-label="Anime oder Manga"></div>
       <div id="status-chips" class="chips" role="group" aria-label="Status"></div>
       <div class="werkzeug">
         <input id="filter" type="search" placeholder="Liste durchsuchen" aria-label="In meiner Liste suchen" autocomplete="off">
@@ -45,16 +46,18 @@
       <div id="leer" class="leer" hidden></div>
     </section>
 
-    <!-- Neue Folgen -->
+    <!-- Kalender -->
     <section id="seite-kalender" hidden>
-      <header class="kopf"><h1>Neue Folgen</h1></header>
-      <p class="hinweis">Für Anime aus „Schaue ich“ und „Geplant“. Die Zeiten gelten für die Ausstrahlung in Japan, umgerechnet in deine Uhrzeit. Bei Streaming-Anbietern kann es später sein.</p>
+      <header class="kopf"><h1>Kalender</h1></header>
+      <div class="umschalter" role="group" aria-label="Anime oder Manga"></div>
+      <p id="kalender-hinweis" class="hinweis"></p>
       <div id="kalender"></div>
     </section>
 
     <!-- Entdecken -->
     <section id="seite-entdecken" hidden>
       <header class="kopf"><h1>Entdecken</h1></header>
+      <div class="umschalter" role="group" aria-label="Anime oder Manga"></div>
       <form id="such-form" class="werkzeug">
         <input id="suche" type="search" placeholder="Titel eingeben" aria-label="Anime suchen" autocomplete="off" enterkeyhint="search">
         <button type="submit" class="haupt">Suchen</button>
@@ -80,7 +83,7 @@
           <label class="knopf">Sicherung laden<input type="file" id="laden-datei" accept=".json,application/json" hidden></label>
         </div>
       </div>
-      <p class="hinweis">Die Anime-Daten kommen von <a href="https://anilist.co" target="_blank" rel="noopener">AniList</a>.</p>
+      <p class="hinweis">Die Daten zu Anime und Manga kommen von <a href="https://anilist.co" target="_blank" rel="noopener">AniList</a>, die deutschen Band-Termine von der <a href="https://www.dnb.de" target="_blank" rel="noopener">Deutschen Nationalbibliothek</a> (CC0 1.0).</p>
     </section>
   </main>
 
@@ -90,6 +93,8 @@
   <script src="einstellungen.js"></script>
   <script src="anilist.js"></script>
   <script src="abgleich.js"></script>
+  <script src="termine.js"></script>
+  <script src="anschluss.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

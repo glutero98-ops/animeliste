@@ -120,6 +120,23 @@ async function holeDetails(alId) {
   };
 }
 
+// Lädt Titel samt allen verknüpften Teilen (Anime, Manga, Fortsetzungen) → Map(id → Titel)
+async function holeNetz(ids) {
+  const netz = new Map(), gefragt = new Set();
+  let offen = [...new Set(ids)];
+  for (let runde = 0; offen.length && runde < 6 && netz.size < 1500; runde++) {
+    for (let i = 0; i < offen.length; i += 50) {
+      const teil = offen.slice(i, i + 50);
+      for (const id of teil) gefragt.add(id);
+      const d = await abfragen(`query ($n: [Int]) { Page(perPage: 50) { media(id_in: $n) { id type format status isAdult countryOfOrigin synonyms startDate { year month }
+        title { romaji english } coverImage { large } relations { edges { relationType node { id isAdult } } } } } }`, { n: teil });
+      for (const m of d.Page.media) netz.set(m.id, m);
+    }
+    offen = [...new Set([...netz.values()].flatMap(m => m.relations.edges).filter(e => e.node && !e.node.isAdult && FRANCHISE_BEZIEHUNG.includes(e.relationType) && !gefragt.has(e.node.id)).map(e => e.node.id))];
+  }
+  return netz;
+}
+
 // Aktuelle Daten (Folgenzahl, nächste Folge …) für viele Titel auf einmal.
 // MyAnimeList-Nummern (idMal_in) gibt es doppelt, deshalb dort nur Anime.
 async function holeViele(nummern, art = "id_in") {

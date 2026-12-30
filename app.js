@@ -75,6 +75,7 @@ function tagName(t) {
   const tage = Math.round((tagesBeginn(t) - tagesBeginn(Date.now())) / TAG);
   if (tage === 0) return "Heute";
   if (tage === 1) return "Morgen";
+  if (tage === -1) return "Gestern";
   return new Date(t).toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long" });
 }
 
@@ -96,7 +97,7 @@ function geaendert(a) {
   syncBald();
 }
 function hinzufuegen(m, status) {
-  const { hinweis, ...daten } = m;
+  const { hinweis, kurz, ...daten } = m;
   const a = { ...daten, gesehen: status === "fertig" && m.folgenGesamt ? m.folgenGesamt : 0, status, bewertung: 0, notiz: "" };
   if (istManga(a)) Object.assign(a, { baende: status === "fertig" && m.baendeGesamt ? m.baendeGesamt : 0, gekauft: [], de: deFuer(m) });
   liste.push(a);
@@ -145,12 +146,13 @@ function setzeStatus(a, status) {
 // ---------- Seiten ----------
 let seite = "liste";
 function zeigeSeite(name) {
+  if (name === "neuigkeiten" && seite !== name) { frisch.clear(); newsAnzahl = 40; }
   seite = name;
   for (const b of document.querySelectorAll("#leiste button")) {
     b.classList.toggle("aktiv", b.dataset.seite === name);
     b.setAttribute("aria-current", b.dataset.seite === name ? "page" : "false");
   }
-  for (const s of ["liste", "kalender", "entdecken", "mehr"]) $("seite-" + s).hidden = s !== name;
+  for (const s of ["liste", "kalender", "neuigkeiten", "entdecken", "mehr"]) $("seite-" + s).hidden = s !== name;
   window.scrollTo(0, 0);
   alles();
   if (name === "entdecken" && !$("ergebnisse").children.length) ladeErgebnisse(true);
@@ -160,9 +162,11 @@ $("leiste").addEventListener("click", e => { const b = e.target.closest("button"
 function alles() {
   if (seite === "liste") zeigeListe();
   if (seite === "kalender") zeigeKalender();
+  if (seite === "neuigkeiten") zeigeNeuigkeiten();
   if (seite === "mehr") zeigeMehr();
   if (seite === "entdecken") markiereErgebnisse();
   zeigeSyncPunkt();
+  zeigeNeuZahl();
 }
 
 function chips(ziel, eintraege, aktiv, waehlen) {
@@ -175,7 +179,7 @@ function chips(ziel, eintraege, aktiv, waehlen) {
 
 // Umschalter zwischen Anime und Manga, gilt für Liste, Kalender und Entdecken gemeinsam
 function zeigeUmschalter() {
-  for (const ziel of document.querySelectorAll(".umschalter")) ziel.replaceChildren(...[["anime", "Anime"], ["manga", "Manga"]].map(([k, v]) =>
+  for (const ziel of document.querySelectorAll(".umschalter:not(.eigen)")) ziel.replaceChildren(...[["anime", "Anime"], ["manga", "Manga"]].map(([k, v]) =>
     el("button", { className: k === meta.bereich ? "aktiv" : "", "aria-pressed": String(k === meta.bereich), klick: () => waehleBereich(k) }, v)));
 }
 function waehleBereich(k) {
@@ -373,6 +377,7 @@ function oeffne(m) {
     details = d;
     const a = finde(m);
     if (a) { uebernehmeDaten(a, d.eintrag); speichern(); alles(); }
+    else if (m.kurz) { delete m.kurz; Object.assign(m, d.eintrag); zeigeBlatt(); }
     zeigeInfos();
   }).catch(f => { if (offenes === m) $("infos").replaceChildren(el("p", { className: "hinweis" }, f.message)); });
 }
@@ -385,8 +390,9 @@ function zeigeBlatt() {
   $("blatt-inhalt").replaceChildren(
     el("div", { className: "blatt-kopf" }, cover(m), el("div", {}, el("h2", {}, m.titel),
       m.titelOriginal && m.titelOriginal !== m.titel ? el("p", { className: "klein" }, m.titelOriginal) : null,
-      el("p", { className: "klein" }, infoZeile(m)))),
+      el("p", { className: "klein" }, infoZeile(m)), el("div", { id: "pin-platz" }))),
     el("div", { id: "bedienung" }), el("div", { id: "deutsch" }), el("div", { id: "infos" }, el("p", { className: "hinweis" }, m.alId ? "Lädt …" : "")));
+  zeigePin();
   bandModus = "gelesen"; alleBaende = false;
   zeigeBedienung();
   zeigeDeutsch();
@@ -566,7 +572,7 @@ function zeigeMehr() {
 
 $("sichern").addEventListener("click", async () => {
   const name = `animeliste-${new Date().toLocaleDateString("sv-SE")}.json`;
-  const datei = new File([JSON.stringify(liste, null, 2)], name, { type: "application/json" });
+  const datei = new File([JSON.stringify([...liste, ...(pins.length ? [{ pins: pins.map(({ id, titel, bild, art }) => ({ id, titel, bild, art })) }] : [])], null, 2)], name, { type: "application/json" });
   const fertig = () => { meta.sicherung = Date.now(); metaSpeichern(); zeigeMehr(); };
   // Auf dem iPhone über "Teilen" (z. B. "In Dateien sichern"), am PC als Download
   if (matchMedia("(pointer: coarse)").matches && navigator.canShare?.({ files: [datei] })) {
@@ -603,12 +609,13 @@ $("laden-datei").addEventListener("change", async e => {
   const datei = e.target.files[0];
   e.target.value = "";
   if (!datei) return;
-  let neu;
+  let neu, neuePins = [];
   try {
     const daten = JSON.parse(await datei.text());
     if (!Array.isArray(daten)) throw 0;
     neu = daten.map(pruefeEintrag).filter(Boolean);
-    if (!neu.length) throw 0;
+    neuePins = daten.flatMap(d => (Array.isArray(d?.pins) ? d.pins : [])).map(pruefePin).filter(Boolean);
+    if (!neu.length && !neuePins.length) throw 0;
   } catch { melden("Das ist keine gesicherte Animeliste."); return; }
   const frage = !liste.length ? `${neu.length} Titel aus der Sicherung laden?`
     : `${neu.length} Titel aus der Sicherung laden? Gleiche Titel bekommen den Stand aus der Sicherung, alle anderen in deiner Liste bleiben.`;
@@ -618,6 +625,8 @@ $("laden-datei").addEventListener("change", async e => {
     if (alt) Object.assign(alt, n, { alId: n.alId || alt.alId, geaendert: Date.now() }); else liste.push(n);
     if (n.alId) delete sync.geloescht[n.alId];
   }
+  for (const p of neuePins) if (!pinVon(p.id)) pins.push(p);
+  pinsSpeichern(); pruefePins();
   termineAnwenden(); syncSpeichern(); speichern(); alles();
   melden(`${neu.length} Titel geladen`);
   meta.daten = 0;
@@ -806,18 +815,172 @@ async function verbinden(feld) {
   } catch (f) { melden(f.art === "anmeldung" || f.art === "server" ? "AniList hat den Code nicht angenommen. Bitte kopiere ihn noch einmal komplett." : f.message); }
 }
 
+// ---------- Anpinnen und Neuigkeiten ----------
+// Pins liegen nur auf dem Gerät. Jeder Pin steht für ein ganzes Franchise: ids sind alle Teile, namen alle Schreibweisen.
+const PIN_KEY = "animeliste_pins_v1", NEWS_KEY = "animeliste_news_v1";
+const NEWS_ORT = "https://raw.githubusercontent.com/glutero98-ops/animeliste/neuigkeiten-daten/neuigkeiten.json";
+function pruefePin(p) {
+  if (!Number.isInteger(p?.id) || p.id < 1 || typeof p.titel !== "string") return null;
+  const texte = x => (Array.isArray(x) ? x.filter(t => typeof t === "string") : []);
+  return { id: p.id, titel: p.titel, bild: sicheresBild(p.bild), art: p.art === "manga" ? "manga" : "anime", ids: [...new Set([p.id, ...(Array.isArray(p.ids) ? p.ids.filter(Number.isInteger) : [])])],
+    namen: texte(p.namen).length ? texte(p.namen) : namenVon([{ title: { romaji: p.titel } }]), neu: Array.isArray(p.neu) ? p.neu.filter(n => Number.isInteger(n?.alId) && typeof n.titel === "string" && Number.isFinite(n.zeit)) : [],
+    geprueft: Number.isFinite(p.geprueft) ? p.geprueft : 0 };
+}
+const ladePins = () => { const l = lesen(PIN_KEY, []); return Array.isArray(l) ? l.map(pruefePin).filter(Boolean) : []; };
+const pruefeNews = d => ({ stand: Number(d?.stand) || 0, gelesen: Array.isArray(d?.gelesen) ? d.gelesen : [], meldungen: (Array.isArray(d?.meldungen) ? d.meldungen : [])
+  .filter(m => typeof m?.titel === "string" && Number.isFinite(m.zeit) && /^https:\/\/www\.(anime2you|manga-passion)\.de\//.test(m.link)) });
+let pins = ladePins(), news = pruefeNews(lesen(NEWS_KEY, {}));
+let newsGeholt = 0, newsModus = "dich", newsArt = "alle", newsAnzahl = 40, pinPruefung = null;
+const frisch = new Set(); // was beim Öffnen der Seite neu war, bleibt so lange markiert
+const pinsSpeichern = () => { dichMerker = null; ablegen(PIN_KEY, pins); };
+const newsSpeichern = () => { dichMerker = null; ablegen(NEWS_KEY, { ...news, meldungen: news.meldungen.slice(0, 600) }); };
+const pinVon = alId => pins.find(p => p.ids.includes(alId));
+
+// Aus Neuigkeiten heraus sind nur Titel und Bild bekannt, der Rest wird beim Öffnen geladen
+const oeffneKurz = x => oeffne(finde(x) || { genres: [], ...x, kurz: true });
+
+// Meldungen zu angepinnten Reihen: Artikel und bei AniList neu eingetragene Teile
+let dichMerker = null;
+function fuerDich() {
+  if (dichMerker) return dichMerker;
+  const artikel = news.meldungen.flatMap(m => { const p = pins.find(x => passt(m.titel, x.namen)); return p ? [{ ...m, key: m.link, pin: p }] : []; });
+  const teile = pins.flatMap(p => p.neu.map(n => ({ key: "al" + n.alId, zeit: n.zeit, teil: n, pin: p })));
+  return dichMerker = [...artikel, ...teile].sort((x, y) => y.zeit - x.zeit);
+}
+// Fanartikel stehen in der Liste, lösen aber keine Zahl am Knopf aus
+const ungelesen = () => { const da = new Set(news.gelesen); return fuerDich().filter(m => m.rubrik !== "Merchandise" && !da.has(m.key)); };
+function alsGelesen(meldungen) {
+  const da = new Set(news.gelesen), neu = meldungen.filter(m => !da.has(m.key));
+  if (!neu.length) return;
+  // Alte Merker fallen weg, sobald die Meldung nicht mehr geliefert wird
+  const gibtEs = new Set([...news.meldungen.map(m => m.link), ...pins.flatMap(p => p.neu.map(n => "al" + n.alId))]);
+  news.gelesen = [...news.gelesen.filter(k => gibtEs.has(k)), ...neu.map(m => m.key)];
+  newsSpeichern();
+}
+function zeigeNeuZahl() {
+  const z = $("neu-zahl"), n = pins.length && seite !== "neuigkeiten" ? ungelesen().length : 0;
+  z.hidden = !n; z.textContent = n > 99 ? "99+" : n;
+  z.setAttribute("aria-label", n === 1 ? "1 neue Meldung" : `${n} neue Meldungen`);
+}
+
+function zeigePin() {
+  const ziel = $("pin-platz"), m = offenes;
+  if (!ziel || !m?.alId) return;
+  const pin = pinVon(m.alId);
+  ziel.replaceChildren(el("button", { className: "pin" + (pin ? " aktiv" : ""), "aria-pressed": String(Boolean(pin)), klick: () => { if (pin) loesePin(pin); else pinne(m); } },
+    el("span", { "aria-hidden": "true" }, pin ? "★" : "☆"), pin ? " Angepinnt" : " Anpinnen"));
+}
+function pinne(m) {
+  const pin = pruefePin({ id: m.alId, titel: ohneStaffel(m.titel) || m.titel, bild: m.bild, art: istManga(m) ? "manga" : "anime", namen: namenVon([{ title: { romaji: m.titelOriginal, english: m.titel }, synonyms: m.namen }]) });
+  pins.push(pin); pinsSpeichern();
+  alsGelesen(fuerDich().filter(x => x.pin === pin)); // Älteres soll nicht als neu zählen
+  alles(); zeigePin();
+  melden(`${pin.titel} angepinnt. Neues dazu steht unter „Neuigkeiten“.`);
+  // Läuft gerade schon eine Prüfung, kennt sie diesen Pin noch nicht
+  pruefePins().then(() => { if (pins.some(p => !p.geprueft)) pruefePins(); });
+}
+function loesePin(pin) {
+  const platz = pins.indexOf(pin);
+  pins = pins.filter(p => p !== pin); pinsSpeichern(); alles(); zeigePin();
+  melden(`${pin.titel} nicht mehr angepinnt`, () => { if (!pinVon(pin.id)) pins.splice(platz, 0, pin); pinsSpeichern(); alles(); zeigePin(); });
+}
+
+// Sucht zu jedem Pin alle Teile des Franchise und merkt sich neu angekündigte
+function pruefePins() {
+  return pinPruefung ??= (async () => {
+    const faellig = pins.filter(p => Date.now() - p.geprueft > 12 * 3600000);
+    if (!faellig.length) return;
+    const netz = await holeNetz(faellig.flatMap(p => p.ids));
+    for (const { id } of faellig) {
+      const pin = pins.find(p => p.id === id), teile = teileVon(id, netz).filter(t => !t.isAdult);
+      if (!pin || !teile.length) continue;
+      const deutsch = teile.filter(t => t.type === "MANGA").map(t => deFuer(umwandeln(t))?.n).filter(Boolean);
+      if (pin.geprueft) {
+        const da = new Set(pin.neu.map(n => n.alId));
+        pin.neu.push(...neueTeile(pin.ids, teile).filter(t => !da.has(t.id)).map(t => { const u = umwandeln(t); return { alId: u.alId, id: u.id, art: istManga(u) ? "manga" : "anime", titel: u.titel, titelOriginal: u.titelOriginal, bild: u.bild, typ: u.typ, jahr: t.startDate?.year || null, zeit: Date.now() }; }));
+      }
+      pin.neu = pin.neu.filter(n => n.zeit > Date.now() - 90 * TAG);
+      const erster = !pin.geprueft;
+      pin.ids = [...new Set([...pin.ids, ...teile.map(t => t.id)])];
+      pin.namen = [...new Set([...namenVon(teile), ...namenVon(deutsch.map(n => ({ title: { romaji: n } })))])];
+      pin.geprueft = Date.now();
+      dichMerker = null;
+      if (erster) alsGelesen(fuerDich().filter(x => x.pin === pin));
+    }
+    // Zwei Pins aus demselben Franchise zusammenlegen
+    pins = pins.filter((p, i) => !pins.slice(0, i).some(q => q.ids.includes(p.id)));
+    pinsSpeichern(); alles(); zeigePin();
+  })().catch(() => { /* offline oder Limit: beim nächsten Öffnen wieder */ }).finally(() => {
+    pinPruefung = null;
+  });
+}
+async function holeNews() {
+  if (Date.now() - newsGeholt < 20 * 60000) return;
+  newsGeholt = Date.now();
+  try {
+    const r = await fetch(NEWS_ORT), d = r.ok ? pruefeNews(await r.json()) : null;
+    if (!d?.meldungen.length) throw 0;
+    news = { ...d, gelesen: news.gelesen };
+    newsSpeichern(); alles();
+  } catch { newsGeholt = 0; if (seite === "neuigkeiten") zeigeNeuigkeiten(); }
+}
+
+function meldungZeile(m) {
+  const neu = frisch.has(m.key) ? el("span", { className: "neu-punkt" }, "Neu") : null, wann = `${uhrzeit(m.zeit)} Uhr`;
+  if (m.teil) return el("button", { className: "zeile", klick: () => oeffneKurz(m.teil) }, cover(m.teil), el("div", {}, el("h3", {}, `Neu bei AniList: ${m.teil.titel}`),
+    el("p", { className: "klein" }, neu, [m.teil.typ, m.teil.jahr, m.pin.titel].filter(Boolean).join(" · "))));
+  return el("a", { className: "zeile", href: m.link, target: "_blank", rel: "noopener" }, m.pin ? cover(m.pin) : null, el("div", {}, el("h3", {}, m.titel),
+    el("p", { className: "klein" }, neu, [m.quelle, wann, m.pin?.titel].filter(Boolean).join(" · "))));
+}
+const NEWS_ART = { alle: "Alle", anime: "Anime", manga: "Manga in Deutschland", international: "Manga und Anime aus Japan" };
+function zeigeNeuigkeiten() {
+  const dich = newsModus === "dich";
+  $("news-umschalter").replaceChildren(...[["dich", "Für dich"], ["alle", "Alle"]].map(([k, v]) =>
+    el("button", { className: k === newsModus ? "aktiv" : "", "aria-pressed": String(k === newsModus), klick: () => { newsModus = k; newsAnzahl = 40; zeigeNeuigkeiten(); } }, v)));
+  let meldungen;
+  if (dich) {
+    const neu = ungelesen();
+    for (const m of neu) frisch.add(m.key);
+    meldungen = fuerDich();
+    alsGelesen(meldungen);
+    $("news-oben").replaceChildren(pins.length ? el("div", { className: "reihe pins" }, ...pins.map(p => el("button", { className: "kachel", klick: () => oeffneKurz({ id: p.art === "manga" ? "m" + p.id : "al" + p.id, alId: p.id, art: p.art, titel: p.titel, bild: p.bild }) }, cover(p), el("strong", {}, p.titel)))) : "");
+  } else {
+    meldungen = news.meldungen.filter(m => newsArt === "alle" || m.art === newsArt).map(m => ({ ...m, key: m.link }));
+    const ziel = $("news-oben").querySelector(".chips") || el("div", { className: "chips", role: "group", "aria-label": "Art der Meldungen" });
+    if (!ziel.isConnected) $("news-oben").replaceChildren(ziel);
+    chips(ziel, Object.entries(NEWS_ART), newsArt, w => { newsArt = w; newsAnzahl = 40; zeigeNeuigkeiten(); });
+  }
+  const teile = [];
+  let tag = "";
+  for (const m of meldungen.slice(0, newsAnzahl)) {
+    const t = tagName(m.zeit);
+    if (t !== tag) { teile.push(el("h2", {}, t)); tag = t; }
+    teile.push(meldungZeile(m));
+  }
+  if (!teile.length) teile.push(el("div", { className: "leer" }, ...(!news.meldungen.length && !dich ? [el("p", {}, newsGeholt ? "Lädt …" : "Die Meldungen sind gerade nicht erreichbar.")]
+    : !pins.length ? [el("p", {}, "Pinne Anime oder Manga an, dann steht hier alles Neue dazu: neue Staffeln, Filme, Bände und mehr."), el("p", {}, "Öffne dafür einen Titel und tippe auf „☆\u00a0Anpinnen“. Das gilt für die ganze Reihe."),
+      el("div", { className: "knoepfe" }, el("button", { className: "haupt", klick: () => zeigeSeite("liste") }, "Zu meiner Liste"))]
+    : [el("p", {}, "Zu deinen angepinnten Reihen gibt es gerade nichts Neues.")])));
+  $("news-liste").replaceChildren(...teile);
+  $("news-mehr").hidden = meldungen.length <= newsAnzahl;
+  $("news-hinweis").textContent = news.stand ? `Stand: ${tagName(news.stand)}, ${uhrzeit(news.stand)} Uhr. Ein Tipp auf eine Überschrift öffnet den Artikel.` : "";
+}
+$("news-mehr").addEventListener("click", () => { newsAnzahl += 40; zeigeNeuigkeiten(); });
+
 // ---------- Start ----------
 zeigeUmschalter();
 zeigeAuswahl();
 zeigeSeite("liste");
 navigator.storage?.persist?.().catch(() => {});
-const auffrischen = () => { holeTermine(); aktualisiereDaten(); if (sync.token && Date.now() - sync.letzter > 30000) syncBald(0); };
+const auffrischen = () => { holeTermine().then(pruefePins); holeNews(); aktualisiereDaten(); if (sync.token && Date.now() - sync.letzter > 30000) syncBald(0); };
 auffrischen();
 document.addEventListener("visibilitychange", () => { if (!document.hidden) { alles(); auffrischen(); } });
 addEventListener("online", auffrischen);
 // Falls die App in zwei Fenstern offen ist
 addEventListener("storage", e => {
   if (e.key === SPEICHER_KEY || e.key === MANGA_KEY) liste = ladeListe();
+  else if (e.key === PIN_KEY) { pins = ladePins(); dichMerker = null; }
+  else if (e.key === NEWS_KEY) { news = pruefeNews(lesen(NEWS_KEY, {})); dichMerker = null; }
   else if (e.key === SYNC_KEY) sync = { ...LEER_SYNC, ...lesen(SYNC_KEY, {}) };
   else return;
   alles();

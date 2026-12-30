@@ -10,6 +10,11 @@ AM PC
 Doppelklick auf "index.html", wie bisher. Deine alte Liste bleibt da.
 Bitte immer dieselbe Datei im selben Browser benutzen, denn dort liegt die Liste.
 
+NEUIGKEITEN
+Titel öffnen und auf "Anpinnen" tippen. Das gilt für die ganze Reihe, also Anime und Manga.
+Neues dazu steht unter "Neuigkeiten" bei "Für dich". Unter "Alle" stehen alle Meldungen.
+Angepinntes bleibt auf dem Gerät. Pinne es am iPhone und am PC jeweils selbst an.
+
 IPHONE UND PC GLEICH HALTEN
 Auf beiden Geräten unter "Mehr" mit demselben AniList-Konto verbinden.
 Zuerst am PC, weil dort deine Liste liegt. Nach etwa einem Jahr musst du dich neu verbinden.

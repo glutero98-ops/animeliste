@@ -1,12 +1,68 @@
 {
  "version": 1,
- "stand": 1798649897444,
+ "stand": 1798660675378,
  "quellen": {
-  "Anime2You/anime": 1798637358773,
-  "Manga Passion/manga": 1798649897273,
-  "Manga Passion/international": 1798649897444
+  "Anime2You/anime": 1798660674311,
+  "Manga Passion/manga": 1798660675145,
+  "Manga Passion/international": 1798660675378
  },
  "meldungen": [
+  {
+   "titel": "Netflix kündigt vier neue Anime-Simulcasts für Winter 2027 an",
+   "link": "https://www.anime2you.de/news/1090393/netflix-anime-simulcasts-winter-2027/",
+   "zeit": 1798650015000,
+   "quelle": "Anime2You",
+   "art": "anime",
+   "rubrik": "Netflix"
+  },
+  {
+   "titel": "ProSieben MAXX wiederholt »Welcome to Demon School! Iruma-kun«",
+   "link": "https://www.anime2you.de/news/1090383/prosieben-maxx-wiederholt-iruma-kun/",
+   "zeit": 1798649726000,
+   "quelle": "Anime2You",
+   "art": "anime",
+   "rubrik": "ProSieben MAXX"
+  },
+  {
+   "titel": "ProSieben MAXX holt »Dragon Ball Z Kai« erneut zurück",
+   "link": "https://www.anime2you.de/news/1090372/prosieben-maxx-holt-dragon-ball-z-kai-zurueck/",
+   "zeit": 1798649289000,
+   "quelle": "Anime2You",
+   "art": "anime",
+   "rubrik": "ProSieben MAXX"
+  },
+  {
+   "titel": "Über 14 Stunden Anime: ProSieben MAXX zeigt sieben Filme am Stück",
+   "link": "https://www.anime2you.de/news/1090418/prosieben-maxx-ueber-14-stunden-anime/",
+   "zeit": 1798644048000,
+   "quelle": "Anime2You",
+   "art": "anime",
+   "rubrik": "ProSieben MAXX"
+  },
+  {
+   "titel": "Nach Absage der dritten Staffel: Fan rührt Manga-Schöpfer mit KI-Finale zu Tränen",
+   "link": "https://www.anime2you.de/news/1090338/fan-ruehrt-manga-schoepfer-mit-ki-finale-zu-traenen/",
+   "zeit": 1798643364000,
+   "quelle": "Anime2You",
+   "art": "anime",
+   "rubrik": "Japan"
+  },
+  {
+   "titel": "»Summer Wars«-Regisseur erklärt, warum er seine Anime-Hits nicht fortsetzen will",
+   "link": "https://www.anime2you.de/news/1090343/summer-wars-will-seine-anime-hits-nicht-fortsetzen/",
+   "zeit": 1798638555000,
+   "quelle": "Anime2You",
+   "art": "anime",
+   "rubrik": "Japan"
+  },
+  {
+   "titel": "Voting: Welche Herbst-Anime 2026 waren am besten?",
+   "link": "https://www.anime2you.de/news/1088723/voting-beste-herbst-anime-2026/",
+   "zeit": 1798638356000,
+   "quelle": "Anime2You",
+   "art": "anime",
+   "rubrik": "In eigener Sache"
+  },
   {
    "titel": "ADN kündigt zwölf Simulcasts und Katalogtitel für Januar 2027 an",
    "link": "https://www.anime2you.de/news/1090317/adn-neuzugaenge-im-januar-2027/",

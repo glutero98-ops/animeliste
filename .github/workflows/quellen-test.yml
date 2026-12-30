@@ -1,0 +1,19 @@
+name: Quellen testen
+on:
+  push:
+    branches: [neuigkeiten-quellen]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          UA="Animeliste-Neuigkeiten/1.0"
+          hole() { echo "=== $1"; curl -sSL -m 30 -A "$UA" -o out -w '%{http_code} %{content_type} %{size_download} %{url_effective}\n' "$1" || true; }
+          hole https://www.anime2you.de/robots.txt; head -c 1500 out
+          hole https://www.anime2you.de/feed/; head -c 3000 out; echo; grep -c '<item>' out || true
+          hole https://www.manga-passion.de/robots.txt; head -c 800 out
+          hole https://www.manga-passion.de/news/german; head -c 1500 out; echo; echo ---; grep -oE '.{700}/news/1[0-9]{4}/.{900}' out | head -2 || true
+          hole https://www.manga-passion.de/news/international; grep -oE '/news/1[0-9]{4}/[a-z0-9-]+' out | sort -u | head -20 || true

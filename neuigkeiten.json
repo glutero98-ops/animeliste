@@ -1,12 +1,36 @@
 {
  "version": 1,
- "stand": 1798726161652,
+ "stand": 1798736341314,
  "quellen": {
-  "Anime2You/anime": 1798726160638,
-  "Manga Passion/manga": 1798726161425,
-  "Manga Passion/international": 1798726161652
+  "Anime2You/anime": 1798736340619,
+  "Manga Passion/manga": 1798736341149,
+  "Manga Passion/international": 1798736341314
  },
  "meldungen": [
+  {
+   "titel": "Start der zweiten »Jack-of-All-Trades, Party of None«-Staffel + Visual",
+   "link": "https://www.anime2you.de/news/1090545/jack-of-all-trades-party-of-none-staffel-2-start/",
+   "zeit": 1798730709000,
+   "quelle": "Anime2You",
+   "art": "anime",
+   "rubrik": "Ankündigung"
+  },
+  {
+   "titel": "Zwei Anime-Klassiker ab sofort bei aniverse verfügbar",
+   "link": "https://www.anime2you.de/news/1090511/aniverse-welcome-to-the-nhk-und-mehr/",
+   "zeit": 1798727065000,
+   "quelle": "Anime2You",
+   "art": "anime",
+   "rubrik": "aniverse"
+  },
+  {
+   "titel": "Crunchyroll ergänzt vier weitere Anime-Neuzugänge",
+   "link": "https://www.anime2you.de/news/1090499/crunchyroll-reincarnated-elf-und-mehr/",
+   "zeit": 1798726698000,
+   "quelle": "Anime2You",
+   "art": "anime",
+   "rubrik": "Crunchyroll"
+  },
   {
    "titel": "»Naruto« würde ohne diesen fast vergessenen Anime nicht existieren",
    "link": "https://www.anime2you.de/news/1090462/naruto-wuerde-ohne-dieses-werk-nicht-existieren/",

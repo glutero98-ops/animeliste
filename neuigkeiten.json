@@ -1,12 +1,36 @@
 {
  "version": 1,
- "stand": 1798801007468,
+ "stand": 1798812319227,
  "quellen": {
-  "Anime2You/anime": 1798801006652,
-  "Manga Passion/manga": 1798801007261,
-  "Manga Passion/international": 1798801007468
+  "Anime2You/anime": 1798812318480,
+  "Manga Passion/manga": 1798812319042,
+  "Manga Passion/international": 1798812319226
  },
  "meldungen": [
+  {
+   "titel": "Über 120 Bilder: So feiert die Anime-Welt den Neujahrstag 2027",
+   "link": "https://www.anime2you.de/news/1090699/neujahr-2027-illustrationen/",
+   "zeit": 1798804828000,
+   "quelle": "Anime2You",
+   "art": "anime",
+   "rubrik": "Spotlight"
+  },
+  {
+   "titel": "Design und Extras der Blu-ray-Komplettbox von »To Be Hero X«",
+   "link": "https://www.anime2you.de/news/1087081/to-be-hero-x-komplettbox-design-extras/",
+   "zeit": 1798802368000,
+   "quelle": "Anime2You",
+   "art": "anime",
+   "rubrik": "Crunchyroll"
+  },
+  {
+   "titel": "Neue »Takopi’s Original Sin«-Figur zeigt Marina, Shizuka und Takopi",
+   "link": "https://www.anime2you.de/news/1079236/takopis-original-sin-figur-marina-shizuka-takopi/",
+   "zeit": 1798801764000,
+   "quelle": "Anime2You",
+   "art": "anime",
+   "rubrik": "Merchandise"
+  },
   {
    "titel": "Drei neue Figuren zu »Fullmetal Alchemist« angekündigt",
    "link": "https://www.anime2you.de/news/1072852/drei-neue-fullmetal-alchemist-figuren/",

@@ -1,12 +1,36 @@
 {
  "version": 1,
- "stand": 1798791528164,
+ "stand": 1798801007468,
  "quellen": {
-  "Anime2You/anime": 1798791527338,
-  "Manga Passion/manga": 1798791527960,
-  "Manga Passion/international": 1798791528164
+  "Anime2You/anime": 1798801006652,
+  "Manga Passion/manga": 1798801007261,
+  "Manga Passion/international": 1798801007468
  },
  "meldungen": [
+  {
+   "titel": "Drei neue Figuren zu »Fullmetal Alchemist« angekündigt",
+   "link": "https://www.anime2you.de/news/1072852/drei-neue-fullmetal-alchemist-figuren/",
+   "zeit": 1798799183000,
+   "quelle": "Anime2You",
+   "art": "anime",
+   "rubrik": "Merchandise"
+  },
+  {
+   "titel": "Neue »Days with My Stepsister«-Figur zeigt Saki Ayase im Strandoutfit",
+   "link": "https://www.anime2you.de/news/1069440/days-with-my-stepsister-figur-saki-ayase-strandoutfit/",
+   "zeit": 1798798913000,
+   "quelle": "Anime2You",
+   "art": "anime",
+   "rubrik": "Merchandise"
+  },
+  {
+   "titel": "Neue »Sparks of Tomorrow«-Figur zeigt Inako Momokawa im Yukata",
+   "link": "https://www.anime2you.de/news/1065358/sparks-of-tomorrow-figur-inako-momokawa-im-yukata/",
+   "zeit": 1798798549000,
+   "quelle": "Anime2You",
+   "art": "anime",
+   "rubrik": "Merchandise"
+  },
   {
    "titel": "Start der zweiten »Jack-of-All-Trades, Party of None«-Staffel + Visual",
    "link": "https://www.anime2you.de/news/1090545/jack-of-all-trades-party-of-none-staffel-2-start/",

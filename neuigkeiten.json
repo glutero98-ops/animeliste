@@ -1,12 +1,76 @@
 {
  "version": 1,
- "stand": 1798812319227,
+ "stand": 1798822560639,
  "quellen": {
-  "Anime2You/anime": 1798812318480,
-  "Manga Passion/manga": 1798812319042,
-  "Manga Passion/international": 1798812319226
+  "Anime2You/anime": 1798822559743,
+  "Manga Passion/manga": 1798822560437,
+  "Manga Passion/international": 1798822560638
  },
  "meldungen": [
+  {
+   "titel": "Netflix kündigt zwei weitere Anime-Neuzugänge an",
+   "link": "https://www.anime2you.de/news/1090719/netflix-call-of-the-night-staffel-2-und-mehr/",
+   "zeit": 1798814329000,
+   "quelle": "Anime2You",
+   "art": "anime",
+   "rubrik": "Netflix"
+  },
+  {
+   "titel": "Drei Anime-Neuzugänge ab sofort bei Prime Video verfügbar",
+   "link": "https://www.anime2you.de/news/1090733/prime-video-sword-of-the-demon-hunter-und-mehr/",
+   "zeit": 1798814178000,
+   "quelle": "Anime2You",
+   "art": "anime",
+   "rubrik": "Prime Video"
+  },
+  {
+   "titel": "Start des zweiten Teils der dritten »Mushoku Tensei«-Staffel + Visual",
+   "link": "https://www.anime2you.de/news/1090554/mushoku-tensei-staffel-3-teil-2-start/",
+   "zeit": 1798814050000,
+   "quelle": "Anime2You",
+   "art": "anime",
+   "rubrik": "Ankündigung"
+  },
+  {
+   "titel": "AniMoon-Angebot: Beide »Haganai«-Staffeln zu Sonderpreisen",
+   "link": "https://www.anime2you.de/news/1090710/animoon-monatsangebot-haganai/",
+   "zeit": 1798813892000,
+   "quelle": "Anime2You",
+   "art": "anime",
+   "rubrik": "AniMoon Publishing"
+  },
+  {
+   "titel": "MediaMarkt startet große »Mehrwertsteuer geschenkt«-Aktion",
+   "link": "https://www.anime2you.de/news/1090565/mediamarkt-mehrwertsteuer-aktion-januar-2027/",
+   "zeit": 1798813698000,
+   "quelle": "Anime2You",
+   "art": "anime",
+   "rubrik": "Sonderangebote"
+  },
+  {
+   "titel": "Zwei Anime-Filme ab sofort kostenlos bei Joyn verfügbar",
+   "link": "https://www.anime2you.de/news/1090727/joyn-mary-blume-der-hexen-und-mehr/",
+   "zeit": 1798813514000,
+   "quelle": "Anime2You",
+   "art": "anime",
+   "rubrik": "Joyn"
+  },
+  {
+   "titel": "»Monogatari Off & Monster Season« erhält neue Episode + Teaser",
+   "link": "https://www.anime2you.de/news/1090560/monogatari-off-monster-season-neue-episode/",
+   "zeit": 1798813226000,
+   "quelle": "Anime2You",
+   "art": "anime",
+   "rubrik": "Ankündigung"
+  },
+  {
+   "titel": "Konkreter Termin der vierten »Laid-Back Camp«-Staffel + Visual",
+   "link": "https://www.anime2you.de/news/1090742/laid-back-camp-staffel-4-termin/",
+   "zeit": 1798812664000,
+   "quelle": "Anime2You",
+   "art": "anime",
+   "rubrik": "Ankündigung"
+  },
   {
    "titel": "Über 120 Bilder: So feiert die Anime-Welt den Neujahrstag 2027",
    "link": "https://www.anime2you.de/news/1090699/neujahr-2027-illustrationen/",

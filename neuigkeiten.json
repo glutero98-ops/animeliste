@@ -1,12 +1,36 @@
 {
  "version": 1,
- "stand": 1798876840000,
+ "stand": 1798886794719,
  "quellen": {
-  "Anime2You/anime": 1798876838994,
-  "Manga Passion/manga": 1798876839765,
-  "Manga Passion/international": 1798876840000
+  "Anime2You/anime": 1798886793712,
+  "Manga Passion/manga": 1798886794494,
+  "Manga Passion/international": 1798886794718
  },
  "meldungen": [
+  {
+   "titel": "Erste »Spy x Family«-Staffel erscheint im limitierten Steelbook + Design",
+   "link": "https://www.anime2you.de/news/1085683/spy-x-family-staffel-1-steelbook-edition/",
+   "zeit": 1798883098000,
+   "quelle": "Anime2You",
+   "art": "anime",
+   "rubrik": "Crunchyroll"
+  },
+  {
+   "titel": "Neue »Even a Replica Can Fall in Love«-Figur von Nao angekündigt",
+   "link": "https://www.anime2you.de/news/1065593/even-a-replica-can-fall-in-love-hobbychaton-figur-nao/",
+   "zeit": 1798882879000,
+   "quelle": "Anime2You",
+   "art": "anime",
+   "rubrik": "Merchandise"
+  },
+  {
+   "titel": "Neue »Cardcaptor Sakura«-Figur von Sakura Kinomoto vorgestellt",
+   "link": "https://www.anime2you.de/news/1071090/neue-cardcaptor-sakura-proof-figur/",
+   "zeit": 1798882521000,
+   "quelle": "Anime2You",
+   "art": "anime",
+   "rubrik": "Merchandise"
+  },
   {
    "titel": "Netflix kündigt zwei weitere Anime-Neuzugänge an",
    "link": "https://www.anime2you.de/news/1090719/netflix-call-of-the-night-staffel-2-und-mehr/",
